@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+          --blue-950: #020c1b;
+          --blue-900: #0a1930;
+          --blue-800: #0f2d56;
+          --blue-700: #1a4480;
+          --blue-600: #2563c0;
+          --blue-500: #3b82f6;
+          --blue-400: #60a5fa;
+          --blue-300: #93c5fd;
+          --blue-100: #dbeafe;
+          --blue-50:  #eff6ff;
+          --gold:     #f0a500;
+          --gold-lt:  #fbbf24;
+          --white:    #ffffff;
+          --glass:    rgba(255,255,255,0.07);
+          --glass-border: rgba(255,255,255,0.13);
+          --shadow-card: 0 24px 64px rgba(2,12,27,0.6), 0 4px 16px rgba(2,12,27,0.4);
+        }
+        html, body { 
+          height: 100%; 
+          overflow-y: auto; 
+          font-family: 'DM Sans', sans-serif; 
+        }
+        .page {
+          min-height: 100vh;
+          position: relative;
+          overflow-y: auto;
+          background: var(--blue-950);
+        }
+        /* ── Fond photographique ────────────────────────────────────── */
+        .bg-image {
+          position: fixed; inset: 0; z-index: 0;
+          background-image: url('/images/unnamed.png');
+          background-size: cover;
+          background-position: center 40%;
+          filter: brightness(0.28) saturate(0.6);
+        }
+        .bg-overlay {
+          position: fixed; inset: 0; z-index: 1;
+          background: linear-gradient(
+            135deg,
+            rgba(2,12,27,0.85) 0%,
+            rgba(10,25,48,0.70) 50%,
+            rgba(15,45,86,0.75) 100%
+          );
+        }
+        .bg-grid {
+          position: fixed; inset: 0; z-index: 2;
+          background-image:
+            linear-gradient(rgba(37,99,192,0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(37,99,192,0.06) 1px, transparent 1px);
+          background-size: 48px 48px;
+        }
+        /* ── Layout ─────────────────────────────────────────────────── */
+          .layout {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;           /* mobile = colonne */
+          }
+
+          /* 🔥 FIX : sur grand écran on passe en ligne */
+          @media (min-width: 1024px) {
+            .layout {
+              flex-direction: row;            /* sidebar + contenu côte à côte */
+            }
+          }
+
+        .acceuil{
+          position: relative; z-index: 10;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+        /* ── Navbar ─────────────────────────────────────────────────── */
+        .navbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 2.5rem;
+          height: 68px;
+          border-bottom: 1px solid var(--glass-border);
+          background: rgba(2,12,27,0.5);
+          backdrop-filter: blur(20px);
+        }
+        .brand {
+          display: flex; align-items: center; gap: 10px;
+          color: var(--white);
+          font-family: 'Sora', sans-serif;
+          font-size: 1.15rem;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          text-decoration: none;
+        }
+        .brand-icon {
+          width: 36px; height: 36px;
+          background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+          border-radius: 10px;
+          display: flex; align-items: center; justify-content: center;
+          color: white;
+          box-shadow: 0 4px 12px rgba(37,99,192,0.4);
+        }
+        .brand-dot { color: var(--gold); }
+        /* ── Tabs (maintenant à droite) ─────────────────────────────── */
+        .tabs {
+          display: flex;
+          gap: 4px;
+          background: rgba(255,255,255,0.05);
+          border: 1px solid var(--glass-border);
+          border-radius: 12px;
+          padding: 4px;
+          margin-left: auto;           /* ← NOUVEAUTÉ : pousse les boutons à droite */
+        }
+        .tab-btn {
+          padding: 7px 22px;
+          border: none;
+          background: transparent;
+          color: rgba(255,255,255,0.5);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.88rem;
+          font-weight: 500;
+          border-radius: 9px;
+          cursor: pointer;
+          transition: all 0.22s ease;
+          letter-spacing: 0.01em;
+        }
+        .tab-btn:hover { color: rgba(255,255,255,0.85); }
+        .tab-btn.active {
+          background: var(--blue-600);
+          color: var(--white);
+          box-shadow: 0 2px 12px rgba(37,99,192,0.5);
+        }
+        /* Le reste du CSS reste identique */
+        .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; }
+        .home-panel { width: 100%; max-width: 900px; animation: fadeUp 0.5s ease both; }
+        .home-eyebrow { font-family: 'Sora', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+        .home-title { font-family: 'Sora', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+        .home-title span { color: var(--blue-400); }
+        .home-desc { font-size: 1.05rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+        .home-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; background: linear-gradient(135deg, var(--blue-600), var(--blue-500)); color: var(--white); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em; border: none; border-radius: 12px; cursor: pointer; transition: all 0.22s ease; box-shadow: 0 8px 24px rgba(37,99,192,0.45); }
+        .home-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37,99,192,0.55); }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 3.5rem; }
+        .feature-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(12px); transition: all 0.22s ease; }
+        .feature-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(59,130,246,0.35); transform: translateY(-3px); }
+        .feature-icon { width: 52px; height: 52px; background: rgba(37,99,192,0.2); border: 1px solid rgba(59,130,246,0.25); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--blue-400); margin-bottom: 1rem; }
+        .feature-title { font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+        .feature-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; font-weight: 300; }
+        .login-panel { width: 100%; max-width: 420px; animation: fadeUp 0.45s ease both; }
+        .login-card { background: rgba(10,25,48,0.75); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2.5rem 2.25rem; backdrop-filter: blur(24px); box-shadow: var(--shadow-card); }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-shield-wrap { width: 64px; height: 64px; background: linear-gradient(135deg, rgba(37,99,192,0.3), rgba(59,130,246,0.15)); border: 1px solid rgba(59,130,246,0.3); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--blue-400); margin: 0 auto 1.1rem; }
+        .login-title { font-family: 'Sora', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+        .login-sub { font-size: 0.84rem; color: rgba(255,255,255,0.4); font-weight: 300; }
+        .form { display: flex; flex-direction: column; gap: 1rem; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; text-transform: uppercase; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-icon { position: absolute; left: 14px; color: rgba(255,255,255,0.3); pointer-events: none; }
+        .input-wrap input { width: 100%; padding: 12px 14px 12px 42px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: all 0.2s; }
+        .input-wrap input::placeholder { color: rgba(255,255,255,0.25); }
+        .input-wrap input:focus { border-color: var(--blue-500); background: rgba(37,99,192,0.12); box-shadow: 0 0 0 3px rgba(37,99,192,0.2); }
+        .eye-btn { position: absolute; right: 12px; background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; padding: 4px; transition: color 0.2s; }
+        .eye-btn:hover { color: rgba(255,255,255,0.7); }
+        .submit-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); color: var(--white); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.92rem; border: none; border-radius: 12px; cursor: pointer; transition: all 0.22s ease; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(15,45,86,0.5); margin-top: 0.5rem; letter-spacing: 0.02em; }
+        .submit-btn:hover:not(:disabled) { background: linear-gradient(135deg, var(--blue-600), var(--blue-500)); transform: translateY(-1px); box-shadow: 0 10px 28px rgba(37,99,192,0.45); }
+        .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+        .otp-header { text-align: center; margin-bottom: 1.75rem; }
+        .otp-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: rgba(37,99,192,0.2); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.75rem; color: var(--blue-300); margin-bottom: 0.9rem; letter-spacing: 0.04em; }
+        .otp-title { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 600; color: white; margin-bottom: 0.3rem; }
+        .otp-sub { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+        .otp-grid { display: flex; gap: 8px; justify-content: center; margin: 1.5rem 0; }
+        .otp-input { width: 48px; height: 56px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; color: white; font-family: 'Sora', sans-serif; font-size: 1.25rem; font-weight: 600; text-align: center; outline: none; transition: all 0.2s; caret-color: var(--blue-400); }
+        .otp-input:focus { border-color: var(--blue-400); background: rgba(37,99,192,0.15); box-shadow: 0 0 0 3px rgba(37,99,192,0.2); }
+        .otp-input.filled { border-color: rgba(59,130,246,0.5); background: rgba(37,99,192,0.12); }
+        .back-link { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 0.83rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; display: block; text-align: center; margin-top: 1rem; }
+        .back-link:hover { color: rgba(255,255,255,0.75); }
+        .footer { position: relative; z-index: 10; text-align: center; padding: 1.25rem; font-size: 0.76rem; color: rgba(255,255,255,0.2); border-top: 1px solid rgba(255,255,255,0.05); }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 640px) {
+          .navbar { padding: 0 1.25rem; }
+          .features { grid-template-columns: 1fr; gap: 12px; }
+          .login-card { padding: 2rem 1.5rem; }
+          .tab-btn { padding: 7px 16px; }
+        }
